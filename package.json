@@ -1,0 +1,41 @@
+{
+  "name": "gplayer",
+  "version": "1.0.5",
+  "description": "Desktop video player",
+  "main": "app/main.js",
+  "scripts": {
+    "ffmpeg": "node scripts/get-ffmpeg.js",
+    "start": "npm run ffmpeg && electron .",
+    "dist": "npm run ffmpeg && electron-builder --win --x64 && makensis build/setup.nsi"
+  },
+  "author": "Gevorg",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "GPlayer",
+  "build": {
+    "appId": "com.gevorg.gplayer",
+    "productName": "GPlayer",
+    "files": [
+      "app/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "bin/win/ffmpeg.exe",
+        "to": "ffmpeg.exe"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "app/icon.png"
+    }
+  },
+  "private": true
+}

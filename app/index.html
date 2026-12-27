@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src file: blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src http://127.0.0.1:*">
+<title>GPlayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="empty">
+<video id="v"></video>
+<div id="subs"></div>
+<div id="spinner"></div>
+<div id="bezel"><span></span></div>
+<div id="bezelText"></div>
+<div id="fast">2x ▸▸</div>
+<div id="seekL" class="seekfx"><b></b></div>
+<div id="seekR" class="seekfx"><b></b></div>
+
+<div id="welcome">
+  <button id="openBig">Open a video</button>
+  <p>or drop a file here</p>
+  <button id="setDefault">Make this the default player</button>
+</div>
+
+<div id="error"></div>
+<div id="shadeTop"></div><div id="shadeBottom"></div>
+
+<header id="top">
+  <div id="title"></div>
+  <div id="winbtns">
+    <button data-win="min" title="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button>
+    <button data-win="max" title="Maximize"><svg viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9z"/></svg></button>
+    <button data-win="close" title="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button>
+  </div>
+</header>
+
+<footer id="controls">
+  <div id="bar">
+    <div id="segs"></div>
+    <div id="knob"></div>
+  </div>
+  <div id="row">
+    <button id="prev" data-tip="Previous (SHIFT+p)"></button>
+    <button id="play" data-tip="Play (k)"></button>
+    <button id="next" data-tip="Next (SHIFT+n)"></button>
+    <div id="volwrap">
+      <button id="mute" data-tip="Mute (m)"></button>
+      <div id="vol"><div id="voltrack"><div id="volfill"></div></div></div>
+    </div>
+    <div id="time"><span id="cur">0:00</span> / <span id="dur">0:00</span></div>
+    <div id="chapter"></div>
+    <div class="grow"></div>
+    <button id="autoplay" data-tip="Autoplay is off"><span class="switch"><i></i></span></button>
+    <button id="cc" data-tip="Subtitles/closed captions (c)"></button>
+    <button id="gear" data-tip="Settings"><span id="gearIcon"></span><span id="badge"></span></button>
+    <button id="mini" data-tip="Miniplayer (i)"></button>
+    <button id="full" data-tip="Full screen (f)"></button>
+  </div>
+</footer>
+
+<div id="preview"><video id="pv" muted preload="auto"></video><img id="pi" alt=""><div id="ptext"></div></div>
+<div id="tip"></div>
+<div id="menu"></div>
+<div id="ctx"></div>
+<div id="keys"><div class="box"><h2>Keyboard shortcuts</h2><div class="cols"></div></div></div>
+<div id="stats"></div>
+<script src="icons.js"></script>
+<script src="stream.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
